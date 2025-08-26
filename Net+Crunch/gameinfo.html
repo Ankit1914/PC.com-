@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC_Game_Info</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link rel="icon" type="image/png" href="logo.jpg">
+<style>
+/* Global black theme */
+:root {
+  --bg: #000;
+  --card-bg: rgba(20,20,20,0.85);
+  --text: #fff;
+  --primary: #ffcc00;
+  --muted: #c9c9d6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Banner video */
+.banner-container {
+  position: relative;
+  overflow: hidden;
+  height: 75vh;
+}
+.banner-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.banner-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+/* Banner content */
+.banner-content {
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--primary);
+  z-index: 2;
+  width: 90%;
+}
+.banner-content h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: bold;
+  text-shadow: 2px 2px 8px #000;
+}
+.banner-content p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  margin-bottom: 20px;
+}
+
+/* Content box */
+.container {
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 25px rgba(0,0,0,0.9);
+  margin-top: 120px; /* pushes container below banner */
+  position: relative;
+  z-index: 3;
+}
+
+/* Headings */
+h4 {
+  color: var(--primary);
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+a.btn {
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+a.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 0px 15px var(--primary);
+}
+
+/* Available on list */
+.available-list li {
+  display: inline-block;
+  margin: 5px 10px;
+  padding: 8px 15px;
+  border: 1px solid var(--primary);
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+.available-list li:hover {
+  background: var(--primary);
+  color: #000;
+  cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .banner-content h1 { font-size: 2.5rem; }
+  .banner-content p { font-size: 1.1rem; }
+  .container { margin-top: 100px; padding: 20px; }
+}
+@media (max-width: 768px) {
+  .banner-content h1 { font-size: 2rem; }
+  .banner-content p { font-size: 1rem; }
+  .container { margin-top: 80px; padding: 18px; }
+}
+@media (max-width: 480px) {
+  .banner-content h1 { font-size: 1.5rem; }
+  .banner-content p { font-size: 0.9rem; }
+  .container { margin-top: 60px; padding: 15px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Back Button -->
+<div class="container my-3">
+  <a href="index.html" class="btn btn-secondary mb-3">← Back to Home</a>
+</div>
+
+<!-- Banner Video -->
+<div class="banner-container" id="banner-container">
+  <video class="banner-video" autoplay muted loop playsinline id="banner-video">
+    <source src="" type="video/mp4">
+  </video>
+  <div class="banner-overlay"></div>
+  <div class="banner-content">
+    <h1 id="game-title"></h1>
+    <p id="game-short-desc"></p>
+  </div>
+</div>
+
+<!-- Game Info -->
+<div class="container">
+  <div class="game-info-section">
+    <h4>Description</h4>
+    <p id="game-desc"></p>
+  </div>
+
+  <div class="game-info-section">
+    <h4>Features</h4>
+    <ul id="game-features"></ul>
+  </div>
+
+  <div class="game-info-section">
+    <h4>Available On</h4>
+    <ul class="available-list" id="game-platforms"></ul>
+  </div>
+
+  <div class="game-info-section">
+    <a href="#" id="buy-btn" class="btn btn-success" target="_blank">💰 Buy Now</a>
+  </div>
+</div>
+
+<script>
+// Get game title from query string
+const params = new URLSearchParams(window.location.search);
+const gameTitle = params.get('title');
+
+// Example game data
+const gamesData = {
+  "Elden Ring": {
+    video: "video/EldenRing.mp4",
+    shortDesc: "Epic dark fantasy action RPG.",
+    desc: "Dark fantasy adventure RPG. Explore the Lands Between, fight legendary bosses, and uncover deep lore with an expansive world full of mystery.",
+    features: ["Open-world exploration", "Challenging bosses", "Customizable character builds"],
+    platforms: ["PC", "PS5", "Xbox Series X"],
+    buy: "https://store.steampowered.com/app/1245620/Elden_Ring/",
+     },
+  "Devil May Cry 5": {
+    video: "video/DMC5.mp4",
+    shortDesc: "Stylish demon-slaying action-packed adventure",
+    desc: "Devil May Cry 5 is a fast-paced action game where players control powerful demon hunters. Battle hordes of enemies with stylish combos and unique abilities. Experience a gripping story with epic boss fights and stunning visuals.",
+    features: ["Creative mode", "Survival mode", "Multiplayer servers"],
+    platforms: ["PC", "PS5", "Xbox", "Mobile"],
+    buy: "https://www.minecraft.net/en-us/store/minecraft-deluxe-collection-pc",
+  },
+  "Black Myth Wukong": {
+    video: "video/Black Myth PS5.mp4",
+    shortDesc: "The Monkey King reborn in stunning action.",
+    desc: "An action RPG inspired by Journey to the West, bringing the legendary Monkey King to life with breathtaking visuals, mythical enemies, and intense combat sequences.",
+    features: ["Stunning combat animations", "Mythical story", "Next-gen graphics"],
+    platforms: ["PC", "PS5"],
+    buy: "https://www.example.com/buy-black-myth",
+  },
+   "GTA VI": {
+    video: "video/GTAVI.mp4",
+    shortDesc: "Open-world crime adventure with epic heists.",
+    desc: "GTA VI is an open-world action-adventure game set in a sprawling city full of crime and chaos. Players complete missions, explore the urban environment, and engage in high-octane heists. Experience a dynamic world with realistic gameplay and immersive storytelling.",
+    features: ["Open-world exploration", "Multiple playable characters", "Next-gen realistic graphics","Online multiplayer events","Custom vehicles & weapons"],
+    platforms: ["PC", "PS5","Coming Soon"],
+  },
+     "Spider Man 2": {
+    video: "video/SpiderMan2.mp4",
+    shortDesc: "Swing through NYC, fight villains, save citizens.",
+    desc: "Step into the shoes of Spider-Man as he swings through the bustling streets of New York City. Face off against iconic villains, protect innocent citizens, and experience an immersive open-world adventure filled with thrilling combat, acrobatics, and a captivating story that tests both your heroism and your resolve.",
+    features: ["Open-world New York City", "Engaging story missions", "Fluid web-swinging mechanics","Customizable suits and gadgets","Iconic villains and boss fights"],
+    platforms: ["PC", "PS5"],
+    buy: "https://www.example.com/buy-black-myth",
+  },
+    "Resident Evil Requiem": {
+    video: "video/Resident Evil Requiem.mp4",
+    shortDesc: "Survive terrifying bioweapon outbreaks and horrors.",
+    desc: "Resident Evil: Requiem plunges players into a nightmarish world filled with deadly bioweapons and terrifying monsters. As you navigate through abandoned facilities and dark environments, you must solve puzzles, manage scarce resources, and fight for survival. The game combines intense action with horror storytelling, providing a chilling experience for fans of the franchise.",
+    features: ["Survival horror gameplay", "Intense combat against bio-organic threats", "Puzzle-solving and exploration","Limited resources management","Multiple character perspectives"],
+    platforms: ["PC", "PS5"],
+    buy: "https://www.example.com/buy-black-myth",
+  },
+   "Ghost of Yotei": {
+    video: "video/GhostOfYotei.mp4",
+    shortDesc: "Survive the haunted icy mountains.",
+    desc: "Ghost of Yotei is a thrilling survival horror game set in the mysterious Yotei Mountains. Players must explore snow-covered forests, abandoned villages, and treacherous caves while avoiding supernatural entities and solving ancient puzzles to uncover the dark secrets of the mountain.",
+    features: ["Survival horror gameplay", "Snowy mountain exploration", "Supernatural enemies","Atmospheric story-driven adventure","Dynamic weather and day-night cycle"],
+    platforms: ["PC", "PS5"],
+    buy: "https://www.example.com/buy-black-myth",
+  },
+  "Cyberpunk 2077 Ultimate Edition": {
+    video: "video/Cyberpunk2077.mp4",
+    shortDesc: "Survive the haunted icy mountains.",
+    desc: "Ghost of Yotei is a thrilling survival horror game set in the mysterious Yotei Mountains. Players must explore snow-covered forests, abandoned villages, and treacherous caves while avoiding supernatural entities and solving ancient puzzles to uncover the dark secrets of the mountain.",
+    features: ["Survival horror gameplay", "Snowy mountain exploration", "Supernatural enemies","Atmospheric story-driven adventure","Dynamic weather and day-night cycle"],
+    platforms: ["PC", "PS5"],
+    buy: "https://www.example.com/buy-black-myth",
+  },
+};
+
+// Populate info
+const game = gamesData[gameTitle];
+if(game){
+  document.getElementById('game-title').innerText = gameTitle;
+  document.getElementById('game-short-desc').innerText = game.shortDesc;
+  document.getElementById('game-desc').innerText = game.desc;
+  document.getElementById('game-features').innerHTML = game.features.map(f => `<li>${f}</li>`).join('');
+  document.getElementById('game-platforms').innerHTML = game.platforms.map(p => `<li>${p}</li>`).join('');
+  document.getElementById('buy-btn').href = game.buy;
+  document.getElementById('banner-video').querySelector('source').src = game.video;
+  document.getElementById('banner-video').load();
+} else {
+  document.getElementById('game-title').innerText = "Game info not found.";
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>PC_Game.com</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.jpg">
+
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top navbar-glow">
+    <div class="container-fluid">
+        <a class="navbar-brand logo" href="#">GameFlix</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navCollapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="genresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Categories
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="genresDropdown">
+                        <li><a class="dropdown-item" href="#trending">Trending</a></li>
+                        <li><a class="dropdown-item" href="#latest">New Releases</a></li>
+                        <li><a class="dropdown-item" href="#popular">Popular</a></li>
+                        <li><a class="dropdown-item" href="#upcoming">Upcoming</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">All Games</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="#trending">Trending</a></li>
+                <li class="nav-item"><a class="nav-link" href="#latest">New Releases</a></li>
+                <li class="nav-item"><a class="nav-link" href="#popular">Popular</a></li>
+                <li class="nav-item"><a class="nav-link" href="#upcoming">Upcoming</a></li>
+            </ul>
+            <form class="d-flex" role="search" id="search-form">
+                <input class="form-control" type="search" placeholder="Search games" name="query" id="search-input">
+            </form>
+            <a href="login.html" class="btn btn-outline-light ms-2">🎮 Login/Sign Up</a>
+
+        </div>
+    </div>
+</nav>
+
+<div class="hero-carousel">
+    <button class="hero-nav hero-prev" aria-label="Previous slide">‹</button>
+    <button class="hero-nav hero-next" aria-label="Next slide">›</button>
+
+    <section class="hero-slide active" data-link="view.html?title=Elden%20Ring">
+        <video autoplay muted playsinline class="hero-video">
+            <source src="video/Join Us Today.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>Free Fire</h1>
+            <p>Garena Free Fire is a fast-paced battle royale game where 50 players fight for survival on a shrinking island.</p>
+            <a class="btn btn-lg btn-primary" href="view.html?title=Elden%20Ring">▶ Play Now</a>
+        </div>
+    </section>
+
+    <section class="hero-slide" data-link="view.html?title=Cyberpunk%202077">
+        <video autoplay muted playsinline class="hero-video">
+            <source src="video/MineCraft.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>Minecraft:Java Edition</h1>
+            <p>Minecraft is a sandbox adventure game where you can build, explore, and survive in a limitless blocky world.</p>
+            <a class="btn btn-lg btn-primary" href="view.html?title=Cyberpunk%202077">▶ Play Now</a>
+        </div>
+    </section>
+
+    <section class="hero-slide" data-link="view.html?title=GTA%20VI">
+        <video autoplay muted playsinline class="hero-video">
+            <source src="video/GTAVI.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>Grand Theft Auto VI</h1>
+            <p>Experience Rockstar’s next-generation open-world crime epic with stunning visuals and a gripping new story.</p>
+            <a class="btn btn-lg btn-primary" href="view.html?title=GTA%20VI">▶ Play Now</a>
+        </div>
+
+    </section>
+
+      <section class="hero-slide" data-link="view.html?title=GTA%20VI">
+        <video autoplay muted playsinline class="hero-video">
+            <source src="video/Asphalt Unite.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>Asphalt Legends Unite</h1>
+            <p>Experience Rockstar’s next-generation open-world crime epic with stunning visuals and a gripping new story.</p>
+            <a class="btn btn-lg btn-primary" href="view.html?title=GTA%20VI">▶ Play Now</a>
+        </div>
+    </section>
+</div>
+
+<main class="container">
+<section id="trending" class="section-block">
+   
+    <div class="section-header"><h2>Trending Now</h2></div>
+    <div class="row-scroll">
+        <article class="card-tile"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.webp" alt="Elden Ring"><div class="tile-overlay"><h6>Elden Ring</h6><p>Dark fantasy adventure.</p><a class="btn btn-sm btn-primary" href="gameinfo.html?title=Elden%20Ring">Play Now</a></div></article>
+
+        <article class="card-tile"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co7497.webp" alt="Cyberpunk 2077:Ultimate Edition"><div class="tile-overlay"><h6>Cyberpunk 2077:Ultimate-Edition</h6><p>Neon futuristic RPG.</p><a class="btn btn-sm btn-primary" href="gameinfo.html?title=Cyberpunk+2077+Ultimate+Edition">Buy Now</a></div></article>
+
+        <article class="card-tile"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co8h3y.webp" alt="Black Myth"><div class="tile-overlay"><h6>Black Myth Wukong</h6><p>Legendary action RPG based on Chinese mythology.</p><a class="btn btn-sm btn-primary" href="gameinfo.html?title=Black+Myth+Wukong">Buy Now</a></div></article>
+        
+        <article class="card-tile"><img src="https://4kwallpapers.com/images/wallpapers/mount-yotei-ghost-1280x1280-19070.jpg" alt="Ghost Of Yotei"><div class="tile-overlay"><h6>Ghost of Yotei</h6><p>Haunted mountain survival adventure.</p><a class="btn btn-sm btn-primary" href="gameinfo.html?title=Ghost+of+Yotei">Get Info</a></div></article>
+
+        <article class="card-tile"><img src="https://cdn2.steamgriddb.com/thumb/84bac0d19371a626d1ec02e402b1496c.jpg" alt="Devil May Cry"><div class="tile-overlay"><h6>Devil May Cry</h6><p>Battle Royale mayhem.</p><a class="btn btn-sm btn-primary" href="gameinfo.html?title=Devil+May+Cry+5">Get Info</a></div></article>
+
+       
+    </div>
+</section>
+
+<section id="latest" class="section-block">
+    <div class="section-header"><h2>New Releases</h2></div>
+    <div class="row-scroll">
+        <article class="card-tile"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co39vv.webp" alt="Starfield"><div class="tile-overlay"><h6>Starfield</h6><p>Space exploration RPG.</p><a class="btn btn-sm btn-primary" href="view.html?title=Starfield">Play Now</a></div></article>
+        <article class="card-tile"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co69sm.webp" alt="Diablo IV"><div class="tile-overlay"><h6>Diablo IV</h6><p>Dark dungeon crawler.</p><a class="btn btn-sm btn-primary" href="https://diablo4.blizzard.com/en-us">Buy Now</a></div></article>
+        <article class="card-tile"><img src="https://i.pinimg.com/originals/1b/0c/f1/1b0cf171f736a3e702b0afe776346fb5.jpg" alt="Spider-Man 2"><div class="tile-overlay"><h6>Spider-Man 2</h6><p>Marvel’s web-slinging hero.</p><a class="btn btn-sm btn-primary" href="gameinfo.html?title=Spider+Man+2">Buy Now</a></div></article>
+        <article class="card-tile"><img src="https://tse4.mm.bing.net/th/id/OIP.JLwXd94aRAIQve6QQgFxEgHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Resident Evil Requiem"><div class="tile-overlay"><h6>Resident Evil Requiem</h6><p>Marvel’s web-slinging hero.</p><a class="btn btn-sm btn-primary" href="gameinfo.html?title=Resident+Evil+Requiem">Get Info</a></div></article>
+    </div>
+</section>
+
+<section id="popular" class="section-block">
+    <div class="section-header"><h2>Popular Games</h2></div>
+    <div class="row-scroll">
+        <article class="card-tile"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co5s5v.webp" alt="God of War"><div class="tile-overlay"><h6>God of War</h6><p>Kratos’ Norse saga.</p><a class="btn btn-sm btn-primary" href="view.html?title=God%20of%20War">Play Now</a></div></article>
+        <article class="card-tile"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coa7oc.webp" alt="Valorant"><div class="tile-overlay"><h6>Valorant</h6><p>Tactical shooter.</p><a class="btn btn-sm btn-primary" href="view.html?title=Valorant">Play Now</a></div></article>
+        <article class="card-tile"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coabh7.webp" alt="League of Legends"><div class="tile-overlay"><h6>League of Legends</h6><p>MOBA action.</p><a class="btn btn-sm btn-primary" href="view.html?title=League%20of%20Legends">Play Now</a></div></article>
+    </div>
+</section>
+
+<section id="upcoming" class="section-block">
+    <div class="section-header"><h2>Upcoming</h2></div>
+    <div class="row-scroll">
+        <article class="card-tile"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co3vtl.webp" alt="Hollow Knight: Silksong"><div class="tile-overlay"><h6>Hollow Knight: Silksong</h6><p>Coming soon.</p><a class="btn btn-sm btn-primary" href="view.html?title=Silksong">Play Now</a></div></article>
+        <article class="card-tile"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co980x.webp" alt="Wolverine"><div class="tile-overlay"><h6>Marvel’s Wolverine</h6><p>Insomniac’s next big hit.</p><a class="btn btn-sm btn-primary" href="view.html?title=Wolverine">Play Now</a></div></article>
+        <article class="card-tile"><img src="https://tse4.mm.bing.net/th/id/OIP.NYGtoL88494sSh8ncWkGqAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="GTA VI"><div class="tile-overlay"><h6>GTA VI</h6><p>The next big Rockstar game.</p><a class="btn btn-sm btn-primary" href="gameinfo.html?title=GTA+VI">Play Now</a></div></article>
+    </div>
+</section>
+</main>
+
+<footer class="text-center text-muted py-4">© 2025 GameFlix</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
